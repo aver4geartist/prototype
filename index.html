@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>soft femboy profile • uwu :3</title>
+
+<!-- google font (kept minimal) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Nunito+Sans:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-1: #ffefff;
+    --bg-2: #eafff7;
+    --accent-1: #ff87c4; /* pastel pink */
+    --accent-2: #8bd3ff; /* pastel blue */
+    --accent-3: #ffd580; /* pastel yellow */
+    --muted: #6b6b7a;
+    --glass: rgba(255,255,255,0.55);
+    --glass-2: rgba(255,255,255,0.18);
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Inter", "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(circle at 10% 10%, var(--bg-1), transparent 20%),
+                radial-gradient(circle at 90% 90%, var(--bg-2), transparent 20%),
+                linear-gradient(135deg, #fff 0%, #f6f8ff 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+    color:#111;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* container */
+  .card-wrap{
+    width:360px;
+    border-radius:28px;
+    padding:22px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.66));
+    box-shadow: var(--shadow);
+    position:relative;
+    overflow:hidden;
+    backdrop-filter: blur(8px) saturate(120%);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  /* sparkles */
+  .sparkles{ position:absolute; inset:0; pointer-events:none; }
+  .sparkle{
+    position:absolute;
+    width:8px;height:8px;
+    border-radius:50%;
+    background:linear-gradient(45deg,var(--accent-1),var(--accent-2));
+    filter:blur(.2px);
+    opacity:0.9;
+    animation: twinkle 2.8s infinite;
+  }
+  .sparkle:nth-child(2){ width:6px;height:6px; left:12%; top:22%; animation-delay:.3s }
+  .sparkle:nth-child(3){ width:10px;height:10px; left:75%; top:12%; animation-delay:.5s }
+  .sparkle:nth-child(4){ width:7px;height:7px; left:40%; top:72%; animation-delay:.9s }
+  .sparkle:nth-child(5){ width:6px;height:6px; left:88%; top:58%; animation-delay:1.1s }
+  .sparkle:nth-child(6){ width:8px;height:8px; left:22%; top:82%; animation-delay:1.4s }
+  @keyframes twinkle{
+    0%{ transform: scale(.6); opacity:.15 }
+    50%{ transform: scale(1.4); opacity:1 }
+    100%{ transform: scale(.8); opacity:.18 }
+  }
+
+  /* avatar + info */
+  .profile{
+    display:flex;
+    gap:16px;
+    align-items:center;
+  }
+  .avatar{
+    width:96px;
+    height:96px;
+    border-radius:20px;
+    background: linear-gradient(135deg,var(--accent-2),var(--accent-1));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:28px;
+    font-weight:700;
+    box-shadow: 0 8px 18px rgba(139,211,255,0.18), inset 0 -8px 18px rgba(255,135,196,0.08);
+    position:relative;
+    overflow:hidden;
+  }
+  .avatar::after{
+    content:'';
+    position:absolute;
+    inset:auto 0 0 0;
+    height:20px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0));
+  }
+  .nameblock{flex:1}
+  .display-name{
+    margin:0;
+    font-size:18px;
+    letter-spacing:.4px;
+    font-weight:700;
+  }
+  .subtitle{
+    margin:4px 0 0 0;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  /* pronoun pill + status */
+  .meta-row{
+    margin-top:14px;
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+  .pill{
+    padding:8px 12px;
+    border-radius:999px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+    border:1px solid rgba(255,255,255,0.6);
+    font-size:13px;
+    font-weight:600;
+    box-shadow: 0 6px 16px rgba(139,97,255,0.03);
+  }
+  .status{
+    margin-left:auto;
+    font-size:13px;
+    color:var(--muted);
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+
+  /* heart animation */
+  .heart{
+    width:28px;height:28px;
+    display:inline-block;
+    transform-origin:center;
+    animation: heartbeat 1.6s infinite;
+    filter: drop-shadow(0 6px 10px rgba(255,135,196,0.12));
+  }
+  @keyframes heartbeat{
+    0%{ transform: scale(.95) }
+    25%{ transform: scale(1.12) }
+    40%{ transform: scale(.95) }
+    100%{ transform: scale(.96) }
+  }
+
+  /* bio + actions */
+  .bio{
+    margin-top:16px;
+    font-size:14px;
+    color:#3b3b48;
+    line-height:1.45;
+    background: linear-gradient(180deg, rgba(255,255,255,0.46), rgba(255,255,255,0.12));
+    padding:12px;
+    border-radius:12px;
+    border:1px solid var(--glass-2);
+  }
+
+  .controls{
+    margin-top:14px;
+    display:flex;
+    gap:10px;
+  }
+
+  .btn{
+    flex:1;
+    padding:10px 12px;
+    border-radius:12px;
+    font-weight:700;
+    letter-spacing:.3px;
+    border:none;
+    cursor:pointer;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    color:#fff;
+    box-shadow: 0 10px 24px rgba(139,211,255,0.12);
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .btn:active{ transform: translateY(2px) }
+
+  .btn.ghost{
+    background:transparent;
+    border:1px solid rgba(140,140,160,0.08);
+    color:var(--muted);
+    backdrop-filter: blur(6px);
+  }
+
+  /* little footer */
+  .footer{
+    margin-top:12px;
+    font-size:12px;
+    color:var(--muted);
+    text-align:center;
+  }
+
+  /* micro hearts floating */
+  .hearts {
+    position:absolute;
+    right:12px;
+    bottom:8px;
+    pointer-events:none;
+  }
+  .hearts i{
+    display:block;
+    font-style:normal;
+    transform-origin:center;
+    animation: floatup 3.6s linear infinite;
+    opacity:0;
+  }
+  .hearts i:nth-child(1){ animation-delay:0s; font-size:18px }
+  .hearts i:nth-child(2){ animation-delay:.8s; font-size:14px }
+  .hearts i:nth-child(3){ animation-delay:1.6s; font-size:12px }
+  @keyframes floatup{
+    0%{ transform: translateY(0) scale(.85); opacity:0 }
+    10%{ opacity:1 }
+    60%{ transform: translateY(-80px) scale(1.06); opacity:.9 }
+    100%{ transform: translateY(-160px) scale(.6); opacity:0 }
+  }
+
+  /* responsive */
+  @media (max-width:400px){
+    .card-wrap{ width:320px; padding:18px }
+    .avatar{ width:84px;height:84px }
+  }
+</style>
+</head>
+<body>
+  <div class="card-wrap" role="region" aria-label="soft femboy profile">
+    <div class="sparkles" aria-hidden="true">
+      <div class="sparkle" style="left:6%;top:8%"></div>
+      <div class="sparkle" style="left:52%;top:28%"></div>
+      <div class="sparkle" style="left:78%;top:18%"></div>
+      <div class="sparkle" style="left:34%;top:64%"></div>
+      <div class="sparkle" style="left:90%;top:54%"></div>
+      <div class="sparkle" style="left:20%;top:84%"></div>
+    </div>
+
+    <div class="profile">
+      <div class="avatar" id="avatar">
+        fb
+      </div>
+
+      <div class="nameblock">
+        <h2 class="display-name" id="displayName">soft femboy</h2>
+        <div class="subtitle" id="subtitle">she/he/they — pastel chaotic neutral</div>
+
+        <div class="meta-row">
+          <div class="pill" id="pronounPill">they/them</div>
+          <div class="status" id="mood">chill <svg class="heart" viewBox="0 0 32 29" aria-hidden="true">
+            <path d="m23.6 0c-2.8 0-5.1 1.7-6.6 3.6-1.5-1.9-3.8-3.6-6.6-3.6-6.1 0-9.4 6.3-6.6 11.4 2.7 4.8 13.2 11.6 13.2 11.6s10.5-6.8 13.2-11.6c2.8-5.1-.5-11.4-6.6-11.4z"></path>
+          </svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bio" id="bio">
+      hi i'm a soft femboy who loves pastel colors, cozy vibes, and embarrassing main character energy. i make playlists, collect cute pins, and will happily help you pick an aesthetic :3
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="togglePronoun">toggle pronouns</button>
+      <button class="btn ghost" id="randomize">randomize vibe</button>
+    </div>
+
+    <div class="footer">made with sparkles & pastel power • click the buttons and play</div>
+
+    <div class="hearts" aria-hidden="true">
+      <i style="color:var(--accent-1)">♡</i>
+      <i style="color:var(--accent-2)">♡</i>
+      <i style="color:var(--accent-3)">♡</i>
+    </div>
+  </div>
+
+<script>
+  // lowercase, playful interactions :3
+
+  const pronouns = [
+    'they/them', 'she/her', 'he/him', 'she/they', 'he/they', 'any/all', 'xe/xem'
+  ];
+
+  const vibes = [
+    {
+      name: 'soft femboy',
+      subtitle: 'she/he/they — pastel chaotic neutral',
+      bio: "hi i'm a soft femboy who loves pastel colors, cozy vibes, and embarrassing main character energy. i make playlists, collect cute pins, and will happily help you pick an aesthetic :3",
+      avatarText: 'fb'
+    },
+    {
+      name: 'bubblegum prince',
+      subtitle: 'they/she — sugary & dramatic',
+      bio: "sugar, sequins, and showering with fairy lights. i'm dramatic about snacks. let's be extra together :3",
+      avatarText: 'bp'
+    },
+    {
+      name: 'retro softie',
+      subtitle: 'he/they — synthwave daydream',
+      bio: "vhs vibes, slow walks at sunrise, and playlists that smell like nostalgia. come vibe with me :3",
+      avatarText: 'rs'
+    },
+    {
+      name: 'pastel hacker',
+      subtitle: 'any/all — chaotic cute coder',
+      bio: "i write tiny programs that make hearts appear on screen. debugging with glitter. tea optional, hugs mandatory :3",
+      avatarText: 'ph'
+    }
+  ];
+
+  const el = {
+    displayName: document.getElementById('displayName'),
+    subtitle: document.getElementById('subtitle'),
+    bio: document.getElementById('bio'),
+    avatar: document.getElementById('avatar'),
+    pronounPill: document.getElementById('pronounPill'),
+    togglePronoun: document.getElementById('togglePronoun'),
+    randomize: document.getElementById('randomize')
+  };
+
+  // toggle pronoun cycling
+  el.togglePronoun.addEventListener('click', ()=>{
+    // pick a different pronoun than current
+    const current = el.pronounPill.textContent;
+    let next;
+    do {
+      next = pronouns[Math.floor(Math.random()*pronouns.length)];
+    } while(next === current);
+    el.pronounPill.textContent = next;
+    // tiny bounce
+    el.pronounPill.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:240});
+  });
+
+  // randomize vibe
+  el.randomize.addEventListener('click', ()=>{
+    const v = vibes[Math.floor(Math.random()*vibes.length)];
+    el.displayName.textContent = v.name;
+    el.subtitle.textContent = v.subtitle;
+    el.bio.textContent = v.bio;
+    el.avatar.textContent = v.avatarText;
+
+    // color flash effect
+    document.documentElement.style.setProperty('--accent-1', randomColorSoft());
+    document.documentElement.style.setProperty('--accent-2', randomColorSoft());
+    document.documentElement.style.setProperty('--accent-3', randomColorSoft());
+
+    // little confetti hearts
+    spawnHearts(6);
+  });
+
+  // helper: soft pastel generator
+  function randomColorSoft(){
+    // generate hue + pastel saturation and lightness
+    const h = Math.floor(Math.random()*360);
+    const s = 70 + Math.floor(Math.random()*10);
+    const l = 75 + Math.floor(Math.random()*6);
+    return `hsl(${h} ${s}% ${l}%)`;
+  }
+
+  // spawn floating heart elements briefly
+  function spawnHearts(n=5){
+    const container = document.querySelector('.hearts');
+    for(let i=0;i<n;i++){
+      const iEl = document.createElement('i');
+      iEl.textContent = '♡';
+      iEl.style.left = Math.random()*60 + '%';
+      iEl.style.color = randomColorSoft();
+      iEl.style.position = 'absolute';
+      iEl.style.bottom = '-12px';
+      iEl.style.opacity = 0;
+      iEl.style.fontSize = `${10+Math.random()*18}px`;
+      container.appendChild(iEl);
+      // remove after animation
+      setTimeout(()=> iEl.remove(), 4200 + Math.random()*800);
+    }
+  }
+
+  // small accessibility: allow keyboard activation
+  el.togglePronoun.addEventListener('keyup', (e)=>{ if(e.key==='Enter') el.togglePronoun.click(); });
+  el.randomize.addEventListener('keyup', (e)=>{ if(e.key==='Enter') el.randomize.click(); });
+
+  // initial tiny jitter to feel alive
+  setTimeout(()=> spawnHearts(3), 800);
+</script>
+</body>
+</html>
